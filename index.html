@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>She Can Foundation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">She Can Foundation</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Empowering Women,<br>Transforming Lives</h1>
+
+        <p>
+            She Can Foundation is dedicated to empowering women through
+            education, skill development, and community support.
+        </p>
+
+        <div class="hero-btns">
+            <button class="btn primary">Join Us</button>
+            <button class="btn secondary">Learn More</button>
+        </div>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"
+    alt="Women Empowerment">
+
+</section>
+
+<section id="about" class="hidden">
+
+    <div class="section-title">
+        <h2>What We Do</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎓 Education</h3>
+            <p>Providing educational opportunities to women and girls.</p>
+        </div>
+
+        <div class="card">
+            <h3>💼 Skill Training</h3>
+            <p>Developing practical skills for financial independence.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Community</h3>
+            <p>Building strong support networks and leadership programs.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌍 Empowerment</h3>
+            <p>Creating equal opportunities and fostering confidence.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="impact" class="impact hidden">
+
+    <div class="section-title">
+        <h2 style="color:white;">Our Impact</h2>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2 class="counter" data-target="5000">0</h2>
+            <p>Women Empowered</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="120">0</h2>
+            <p>Workshops Conducted</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Cities Reached</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="gallery hidden">
+
+    <div class="section-title">
+        <h2>Our Mission</h2>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200"
+    alt="NGO Activity">
+
+</section>
+
+<section id="volunteer" class="hidden">
+
+    <div class="volunteer-card">
+
+        <h2>Become A Volunteer</h2>
+
+        <p style="margin-top:15px;">
+            Join our mission to create opportunities, spread awareness,
+            and help women achieve their full potential.
+        </p>
+
+        <button class="join-btn">
+            Join Our Team
+        </button>
+
+    </div>
+
+</section>
+
+<section class="hidden">
+
+    <div class="section-title">
+        <h2>Testimonials</h2>
+    </div>
+
+    <div class="testimonials">
+
+        <div class="testimonial">
+            "She Can Foundation helped me gain confidence and new skills."
+        </div>
+
+        <div class="testimonial">
+            "The workshops inspired me to pursue my dreams."
+        </div>
+
+        <div class="testimonial">
+            "A wonderful initiative creating meaningful impact."
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>She Can Foundation</h3>
+    <p>Empowering Women Through Education & Opportunities</p>
+    <br>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach((el)=>{
+    observer.observe(el);
+});
+
+
+const counters = document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+    const updateCounter=()=>{
+
+        const target=+counter.getAttribute("data-target");
+        const count=+counter.innerText;
+
+        const increment=target/100;
+
+        if(count<target){
+            counter.innerText=Math.ceil(count+increment);
+            setTimeout(updateCounter,20);
+        }
+        else{
+            counter.innerText=target + "+";
+        }
+    };
+
+    updateCounter();
+});
+
+</script>
+
+</body>
+</html>

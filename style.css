@@ -1,0 +1,305 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f9ff;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#6c63ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#6c63ff;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:120px 8% 50px;
+    background:linear-gradient(135deg,#6c63ff,#ff6b9a);
+    color:white;
+}
+
+.hero-content{
+    max-width:600px;
+    animation:slideUp 1s ease;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    line-height:1.2;
+}
+
+.hero-content p{
+    margin:20px 0;
+    font-size:1.1rem;
+}
+
+.hero-btns{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.primary{
+    background:white;
+    color:#6c63ff;
+}
+
+.secondary{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.hero img{
+    width:450px;
+    animation:float 4s ease-in-out infinite;
+}
+
+/* Sections */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:2.5rem;
+    color:#6c63ff;
+}
+
+/* About */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin:15px 0;
+    color:#6c63ff;
+}
+
+/* Impact */
+
+.impact{
+    background:linear-gradient(135deg,#6c63ff,#ff6b9a);
+    color:white;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    text-align:center;
+}
+
+.stat h2{
+    font-size:3rem;
+}
+
+/* Gallery */
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    transition:0.5s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+/* Volunteer */
+
+.volunteer-card{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.3);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+}
+
+.join-btn{
+    margin-top:20px;
+    background:linear-gradient(135deg,#6c63ff,#ff6b9a);
+    color:white;
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.join-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Testimonials */
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.testimonial{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Footer */
+
+footer{
+    background:#1f2937;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* Animation */
+
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all 1s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero img{
+    width:300px;
+    margin-top:40px;
+}
+
+.hero-content h1{
+    font-size:2.8rem;
+}
+
+.hero-btns{
+    justify-content:center;
+}
+
+nav ul{
+    display:none;
+}
+}
